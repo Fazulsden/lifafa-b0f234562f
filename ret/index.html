@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ret ki tasveer · 2026</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="../shared/base.css?v=5">
+<style>
+:root{--cw:min(calc(100vw - 64px),calc(52vh * .75),340px)}
+body{overflow-x:hidden;background:#0a1220;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.wall{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(120% 60% at 50% 26%,rgba(243,207,143,.13),transparent 64%),
+  linear-gradient(#0e1a2e,#070c17)}
+.wrap{gap:10px}
+.top{display:flex;justify-content:flex-end;align-items:baseline;gap:10px;min-height:38px;padding-left:112px;flex-wrap:wrap}
+.top h1{font-size:25px;font-style:italic;color:var(--motia);white-space:nowrap}
+.top .eyebrow{font-size:10px;white-space:nowrap}
+
+.stage{display:flex;flex-direction:column;align-items:center;padding-top:4px}
+.spout{width:calc(var(--cw) + 30px);height:13px;border-radius:4px 4px 0 0;background:linear-gradient(#e7c078,#a8742f);box-shadow:0 2px 0 rgba(60,35,5,.5) inset,0 -1px 0 rgba(255,240,200,.5) inset}
+.frame{position:relative;padding:7px;border-radius:0 0 4px 4px;background:linear-gradient(135deg,#f8e0ad 0%,#c8924a 20%,#f3cf8f 46%,#a8742f 72%,#ecc583 100%);box-shadow:0 0 0 1px rgba(60,35,5,.6),0 26px 32px -18px rgba(0,0,0,.8),0 5px 12px rgba(0,0,0,.4)}
+.frame::after{content:"";position:absolute;inset:4px;border:1px solid rgba(60,35,5,.4);pointer-events:none}
+.frame.done{animation:settle .8s cubic-bezier(.2,.8,.2,1)}
+.frame.turn{animation:turn .9s cubic-bezier(.5,.05,.3,1)}
+@keyframes settle{0%{transform:scale(1)}35%{transform:scale(1.022) rotate(-.4deg)}100%{transform:scale(1)}}
+@keyframes turn{0%{transform:rotate(0)}40%{transform:rotate(5deg)}70%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
+.box{position:relative;width:var(--cw);aspect-ratio:3/4;background:#0d1626;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(60,35,5,.5);cursor:pointer;touch-action:none}
+.box canvas{width:100%;height:100%;display:block}
+.note{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:18px;color:rgba(255,244,222,.86);font-family:var(--hand);pointer-events:none;transition:opacity .5s ease}
+.note b{font-size:31px;font-weight:700;line-height:1.05}
+.note span{font-size:21px;line-height:1.15;color:var(--gold-2)}
+.note svg{width:38px;height:52px;margin-bottom:8px;animation:tip 3s ease-in-out infinite}
+@keyframes tip{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.note.off{opacity:0}
+
+.yr{display:flex;flex-direction:column;align-items:center;gap:7px;width:calc(var(--cw) + 14px);margin:4px auto 0}
+.yr .row{display:flex;justify-content:space-between;align-items:baseline;width:100%;font-family:var(--display);color:var(--motia)}
+.yr .row b{font-weight:600;font-size:19px;font-variant-numeric:tabular-nums}
+.yr .row span{font:700 11px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--on-dark-soft);font-variant-numeric:tabular-nums}
+.months{position:relative;display:grid;grid-template-columns:repeat(12,1fr);width:100%;gap:3px}
+.months i{font:700 9.5px/1 var(--body);font-style:normal;text-align:center;color:rgba(188,208,197,.45);padding-top:8px;border-top:2px solid rgba(246,239,223,.16);transition:color .3s ease,border-color .3s ease}
+.months i.on{color:var(--gold-2);border-color:var(--gold)}
+
+.cap{margin:0;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;line-height:1.1;color:var(--motia);padding:0 6px;text-wrap:balance}
+.cap.status{font-size:21px;color:var(--on-dark-soft)}
+.cap span{display:inline-block;animation:capin .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes capin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.acts{display:flex;gap:12px;margin-top:2px}
+.acts .btn{flex:1}
+.pop{animation:pop .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{0%{scale:1}40%{scale:1.12}100%{scale:1}}
+@media (max-height:700px){:root{--cw:min(calc(100vw - 64px),calc(46vh * .75),340px)}.wrap{gap:7px;padding-bottom:14px}.cap{min-height:42px;font-size:21px}.cap.status{font-size:19px}.note b{font-size:26px}.note span{font-size:19px}}
+</style>
+</head><body>
+<div class="wall"></div>
+<main class="wrap">
+  <header class="top"><span class="eyebrow">365 days, grain by grain</span><h1>Ret ki tasveer</h1></header>
+
+  <section class="stage">
+    <div class="spout" aria-hidden="true"></div>
+    <div class="frame" id="frame">
+      <div class="box" id="box">
+        <canvas id="cv" width="300" height="400" role="img" aria-label="A picture made of falling sand"></canvas>
+        <div class="note" id="note">
+          <svg viewBox="0 0 38 52" aria-hidden="true"><path d="M5 3h28M5 49h28" stroke="#e0a458" stroke-width="3.500" stroke-linecap="round"/><path d="M8 5c0 12 9 14 9 21S8 35 8 47h22c0-12-9-14-9-21s9-9 9-21Z" fill="rgba(255,250,240,.1)" stroke="#f3cf8f" stroke-width="1.600" stroke-linejoin="round"/><path d="M12 9h14c-1 6-5 9-7 12-2-3-6-6-7-12Z" fill="#e7bd7c"/><path d="M19 22v14" stroke="#e7bd7c" stroke-width="1.400" stroke-dasharray="1.500 2.500" stroke-linecap="round"/><path d="M11 46c1-6 5-8 8-9 3 1 7 3 8 9Z" fill="#c9954f"/></svg>
+          <b>365 days of sand.</b><span>Tap to pour them.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="yr" aria-hidden="true">
+    <div class="row"><b id="day">day 0</b><span id="date">2026</span></div>
+    <div class="months" id="months"><i>J</i><i>F</i><i>M</i><i>A</i><i>M</i><i>J</i><i>J</i><i>A</i><i>S</i><i>O</i><i>N</i><i>D</i></div>
+  </div>
+
+  <p class="cap hand status" id="cap" aria-live="polite"><span>One grain for every day of 2026.</span></p>
+
+  <div class="acts">
+    <button type="button" class="btn" id="pour">Pour</button>
+  </div>
+</main>
+<script src="../shared/kit.js?v=5"></script>
+<script src="../data/sand-b64.js"></script>
+<script src="ret.js?v=5"></script>
+</body></html>

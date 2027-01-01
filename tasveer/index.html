@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tasveer · 2027</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="../shared/base.css?v=5">
+<style>
+:root{--cw:min(calc(100vw - 64px),calc(50dvh * .75),360px)}
+body{overflow-x:hidden}
+.wall{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(120% 62% at 50% 30%,rgba(243,207,143,.16),transparent 62%),
+  repeating-linear-gradient(90deg,rgba(255,250,240,.03) 0 1px,transparent 1px 78px),
+  linear-gradient(#1b4437,#122e27)}
+.wall::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9dvh;background:linear-gradient(rgba(0,0,0,.0),rgba(0,0,0,.28));border-top:1px solid rgba(243,207,143,.14)}
+.wrap{gap:10px}
+.top{display:flex;justify-content:flex-end;align-items:baseline;gap:10px;min-height:38px;padding-left:120px}
+.top h1{font-size:28px;font-style:italic;color:var(--motia)}
+.top .eyebrow{font-size:10.5px;white-space:nowrap}
+
+/* the easel */
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-top:12px;height:calc(var(--cw) * 4 / 3 + 14px + 12px + 12px + 16px)}
+.mast{position:absolute;left:50%;top:0;bottom:14px;width:12px;margin-left:-6px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#5e3a1a,#a06a35 45%,#6f4520)}
+.frame{position:relative;z-index:1;padding:7px;border-radius:3px;background:linear-gradient(135deg,#f8e0ad 0%,#c8924a 20%,#f3cf8f 46%,#a8742f 72%,#ecc583 100%);box-shadow:0 0 0 1px rgba(60,35,5,.6),0 24px 30px -16px rgba(0,0,0,.7),0 5px 12px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.frame::after{content:"";position:absolute;inset:4px;border:1px solid rgba(60,35,5,.4);pointer-events:none}
+.frame.done{animation:settle .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes settle{0%{transform:scale(1)}35%{transform:scale(1.025) rotate(-.5deg)}100%{transform:scale(1)}}
+.box{position:relative;width:var(--cw);background:var(--cream);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(60,35,5,.3);cursor:pointer}
+.box canvas{width:100%;height:auto;display:block}
+.note{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:18px;color:rgba(34,48,43,.62);font-family:var(--hand);pointer-events:none;transition:opacity .5s ease}
+.note b{font-size:30px;font-weight:700;line-height:1.05}
+.note span{font-size:20px;line-height:1.15}
+.note svg{width:44px;height:44px;margin-bottom:6px;opacity:.75;animation:dab 2.4s ease-in-out infinite}
+@keyframes dab{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(5px,-4px) rotate(-9deg)}}
+.note.off{opacity:0}
+.brush{position:absolute;left:0;top:0;width:36px;height:36px;pointer-events:none;opacity:0;transition:opacity .35s ease;will-change:transform;--tip:#c8375a;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.brush.on{opacity:1}
+.ledge{position:relative;z-index:1;width:calc(var(--cw) + 46px);height:12px;border-radius:3px;background:linear-gradient(#b07a40,#7a4d24);box-shadow:0 8px 12px -6px rgba(0,0,0,.6);overflow:hidden}
+.ledge i{position:absolute;left:0;top:4px;height:2px;width:calc(var(--p,0) * 100%);background:var(--gold-2);border-radius:2px;box-shadow:0 0 6px rgba(243,207,143,.8);transition:width .2s linear}
+.legs{display:flex;justify-content:space-between;width:calc(var(--cw) * .74);height:16px}
+.legs i{width:12px;height:20px;background:linear-gradient(90deg,#5e3a1a,#a06a35 45%,#6f4520)}
+.legs i:first-child{transform:skewX(14deg)}
+.legs i:last-child{transform:skewX(-14deg)}
+
+.cap{margin:0;min-height:54px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:25px;line-height:1.1;color:var(--motia);padding:0 6px;text-wrap:balance}
+.cap.status{font-size:21px;color:var(--on-dark-soft)}
+.cap span{display:inline-block;animation:capin .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes capin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.thumbs{display:flex;justify-content:center;gap:8px}
+.thumbs button{appearance:none;border:0;padding:0;width:46px;height:46px;border-radius:12px;overflow:hidden;background:var(--door-2);cursor:pointer;box-shadow:0 0 0 1.5px rgba(246,239,223,.25),0 6px 10px -6px rgba(0,0,0,.6);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease;touch-action:manipulation;flex:0 0 auto}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.thumbs button[aria-pressed="true"]{transform:translateY(-3px) scale(1.07);box-shadow:0 0 0 2.5px var(--gold),0 10px 14px -8px rgba(0,0,0,.7)}
+.chips{display:flex;justify-content:center;gap:8px}
+.chips button{appearance:none;cursor:pointer;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(246,239,223,.3);background:transparent;color:var(--on-dark);font:700 14px/1 var(--body);transition:background .2s ease,color .2s ease,transform .2s ease;touch-action:manipulation}
+.chips button[aria-pressed="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.pop{animation:pop .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{0%{scale:1}40%{scale:1.12}100%{scale:1}}
+.acts{display:flex;gap:12px;align-items:flex-start;margin-top:2px}
+.acts .btn{flex:1}
+.acts #save{flex:0 0 auto;min-width:96px;min-height:48px}
+.acts .btn[disabled]{opacity:.4;pointer-events:none}
+.thumbs button:focus-visible,.chips button:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+@media (max-height:700px){:root{--cw:min(calc(100vw - 64px),calc(44dvh * .75),360px)}.wrap{gap:8px;padding-bottom:14px}.legs{display:none}.stage{height:calc(var(--cw) * 4 / 3 + 14px + 12px + 12px)}.mast{bottom:0}.cap{min-height:40px;font-size:22px}.cap.status{font-size:19px}}
+</style>
+</head><body>
+<div class="wall"></div>
+<main class="wrap">
+  <header class="top"><span class="eyebrow">painted live</span><h1>Tasveer</h1></header>
+
+  <section class="stage">
+    <i class="mast"></i>
+    <div class="frame" id="frame">
+      <div class="box" id="box">
+        <canvas id="cv" width="480" height="640" role="img" aria-label="A portrait, painted stroke by stroke"></canvas>
+        <div class="note" id="note">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 2c6 0 11 3 12 8l-5 5C4 13 1 8 2 2z" fill="#c8375a"/><path d="M9.5 14.5l5-5 4 4-5 5z" fill="#b9b3a4"/><path d="M16 16l19 19" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/></svg>
+          <b>A blank canvas.</b><span>Tap Paint. Give it seven seconds.</span>
+        </div>
+        <div class="brush" id="brush"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 2c6 0 11 3 12 8l-5 5C4 13 1 8 2 2z" fill="var(--tip)"/><path d="M9.5 14.5l5-5 4 4-5 5z" fill="#d9d2c2"/><path d="M16 16l19 19" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/></svg></div>
+      </div>
+    </div>
+    <div class="ledge"><i id="thread"></i></div>
+    <div class="legs"><i></i><i></i></div>
+  </section>
+
+  <p class="cap hand status" id="cap" aria-live="polite"><span>Pick a photo. Pick a style.</span></p>
+
+  <div class="thumbs" id="thumbs" role="group" aria-label="Choose a photo"></div>
+  <div class="chips" id="chips" role="group" aria-label="Choose a style">
+    <button type="button" data-style="oil">Oil</button>
+    <button type="button" data-style="pointillist">Pointillist</button>
+    <button type="button" data-style="pencil">Pencil</button>
+  </div>
+  <div class="acts">
+    <button type="button" class="btn" id="paint">Paint</button>
+    <button type="button" class="btn ghost" id="save" disabled>Save</button>
+  </div>
+</main>
+<script src="../shared/kit.js?v=5"></script>
+<script src="../data/photos-b64.js"></script>
+<script src="tasveer.js?v=5"></script>
+</body></html>

@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>For Fabeha · 2027</title>
+<meta name="theme-color" content="#060b17"><meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="A letter for Fabeha"><meta property="og:description" content="Sealed until midnight, 1 January 2027.">
+<link rel="stylesheet" href="shared/base.css?v=5">
+<link rel="stylesheet" href="nye.css?v=5">
+</head>
+<body class="night is-locked">
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="land" aria-hidden="true"></canvas>
+<canvas id="refl" aria-hidden="true"></canvas>
+
+<!-- the music (assets/waltz.mp3, on repeat) and its button -->
+<div class="mus" id="mus" data-ui="cue">
+  <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Sound">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/><path class="w1" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="x" d="m16 9.5 5 5m0-5-5 5"/></svg>
+  </button>
+</div>
+
+<!-- 0 · one tap to begin (a phone will not start music without it) -->
+<div class="veil" id="veil" hidden>
+  <p class="eyebrow">for Fabeha</p>
+  <h2>A letter is waiting.</h2>
+  <div class="v-slot" id="vSlot">
+    <i class="v-ring" aria-hidden="true"></i>
+    <button class="v-go" id="vGo" type="button" aria-label="Begin, with music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z" fill="currentColor"/></svg></button>
+  </div>
+  <p class="v-cap hand" id="vCap">tap to begin</p>
+  <p class="v-song" id="vSong">♪ Merry-Go-Round of Life · Joe Hisaishi</p>
+  <button class="lnk" id="vSkip" type="button" data-quiet>open it without music</button>
+</div>
+
+<!-- 1 · the sealed envelope -->
+<main class="stage" id="stage">
+  <header class="top">
+    <p class="eyebrow" id="eyebrow">for Fabeha</p>
+    <h1 id="title">A letter, sealed until midnight.</h1>
+  </header>
+
+  <div class="zone">
+    <div class="floater" id="floater">
+      <div class="env" id="env" role="button" tabindex="0" aria-label="A sealed envelope">
+        <div class="tilt" id="tilt">
+          <div class="flip" id="flip">
+
+            <!-- the back: flap and wax seal -->
+            <div class="side back">
+              <div class="e-in"></div>
+              <div class="e-letter" id="mini"><i></i><i></i><i></i><i></i><i></i><b>2027</b></div>
+              <svg class="e-pocket" viewBox="0 0 300 204" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="pL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#efe5cd"/><stop offset="1" stop-color="#f7f0df"/></linearGradient>
+                  <linearGradient id="pR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ebe0c6"/><stop offset="1" stop-color="#f5eddb"/></linearGradient>
+                  <linearGradient id="pB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f3ead4"/><stop offset="1" stop-color="#fcf7ea"/></linearGradient>
+                </defs>
+                <path d="M0 0 152 110 0 204Z" fill="url(#pL)"/>
+                <path d="M300 0 148 110 300 204Z" fill="url(#pR)"/>
+                <path d="M0 204 143 101q7-5 14 0L300 204Z" fill="url(#pB)" stroke="rgba(120,92,44,.28)" stroke-width="1"/>
+                <path d="M0 0 152 110M300 0 148 110" stroke="rgba(120,92,44,.2)" stroke-width="1" fill="none"/>
+              </svg>
+              <div class="e-flap" id="flap">
+                <svg class="f-out" viewBox="0 0 300 126" preserveAspectRatio="none" aria-hidden="true">
+                  <defs><linearGradient id="fO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf9ee"/><stop offset="1" stop-color="#f1e7cf"/></linearGradient></defs>
+                  <path d="M0 0H300L158 119q-8 6-16 0Z" fill="url(#fO)" stroke="rgba(120,92,44,.3)" stroke-width="1"/>
+                  <path d="M10 3H290L156 114q-6 4.500-12 0Z" fill="none" stroke="rgba(224,164,88,.55)" stroke-width=".8"/>
+                </svg>
+                <svg class="f-in" viewBox="0 0 300 126" preserveAspectRatio="none" aria-hidden="true">
+                  <defs><pattern id="lin" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="22" height="22" fill="#173a31"/><circle cx="11" cy="11" r="1.5" fill="#e0a458"/><path d="M0 0h22M0 0v22" stroke="rgba(224,164,88,.28)" stroke-width=".6"/></pattern></defs>
+                  <path d="M0 0H300L158 119q-8 6-16 0Z" fill="#f6efdf"/>
+                  <path d="M16 5H284L155 108q-5 4-10 0Z" fill="url(#lin)"/>
+                </svg>
+              </div>
+              <div class="e-seal" id="seal" aria-hidden="true">
+                <span class="glow"></span>
+                <span class="half l"><svg viewBox="0 0 64 64"><use href="#wax"/></svg></span>
+                <span class="half r"><svg viewBox="0 0 64 64"><use href="#wax"/></svg></span>
+              </div>
+            </div>
+
+            <!-- the front: her name, a stamp, a postmark -->
+            <div class="side front" aria-hidden="true">
+              <p class="from hand">from Fazul, Hyderabad</p>
+              <div class="stamp"><svg viewBox="0 0 46 56"><rect x="1" y="1" width="44" height="54" fill="#fffdf6"/><rect x="1" y="1" width="44" height="54" fill="none" stroke="#f1e8d1" stroke-width="2.6" stroke-dasharray="0 4.45" stroke-linecap="round"/><rect x="4" y="4" width="38" height="48" fill="#173a31"/><rect x="6.500" y="6.500" width="33" height="43" fill="none" stroke="#e0a458" stroke-width=".7"/><g transform="translate(23 24)" fill="#fffdf5"><path d="M0 0C-3-4-2.6-10 0-12.500 2.600-10 3-4 0 0Z"/><path d="M0 0C-3-4-2.6-10 0-12.500 2.600-10 3-4 0 0Z" transform="rotate(60)"/><path d="M0 0C-3-4-2.6-10 0-12.500 2.600-10 3-4 0 0Z" transform="rotate(120)"/><path d="M0 0C-3-4-2.6-10 0-12.500 2.600-10 3-4 0 0Z" transform="rotate(180)"/><path d="M0 0C-3-4-2.6-10 0-12.500 2.600-10 3-4 0 0Z" transform="rotate(240)"/><path d="M0 0C-3-4-2.6-10 0-12.500 2.600-10 3-4 0 0Z" transform="rotate(300)"/><circle r="2.200" fill="#d8d27c"/></g><text x="23" y="46" text-anchor="middle" font-family="Georgia,serif" font-size="7" font-weight="700" fill="#f3cf8f" letter-spacing=".8">365</text></svg></div>
+              <svg class="postmark" viewBox="0 0 110 60"><g fill="none" stroke="#7a1f3d" stroke-width="1.3" opacity=".72"><circle cx="30" cy="30" r="25"/><circle cx="30" cy="30" r="19.500" stroke-width=".7"/><path d="M58 16q8-6 16 0t16 0 16 0M58 26q8-6 16 0t16 0 16 0M58 36q8-6 16 0t16 0 16 0M58 46q8-6 16 0t16 0 16 0"/></g><g fill="#7a1f3d" opacity=".8" font-family="Georgia,serif" font-weight="700" text-anchor="middle"><text x="30" y="24" font-size="6.500" letter-spacing=".6">HYDERABAD</text><text x="30" y="34" font-size="9">31 DEC</text><text x="30" y="43" font-size="7">2026</text></g></svg>
+              <p class="to"><span>to</span><b class="hand">Fabeha</b><i class="hand">Karachi</i></p>
+              <p class="rule"><b>Do not open before</b>12:00 am · 1 Jan 2027</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <i class="shade" aria-hidden="true"></i>
+    </div>
+  </div>
+
+  <p class="hint hand" id="hint" aria-live="polite">tap it. it will not open. not yet.</p>
+
+  <div class="count" id="count">
+    <span class="eyebrow" id="countLabel">opens in</span>
+    <div class="digits" id="digits" aria-hidden="true"><span><b id="dh">00</b><small>hours</small></span><i>:</i><span><b id="dm">00</b><small>minutes</small></span><i>:</i><span><b id="ds">00</b><small>seconds</small></span></div>
+    <p class="when" id="when">at midnight · 1 January 2027</p>
+    <p class="year" id="year" aria-hidden="true">2027</p>
+    <button class="lnk skip" id="skip" type="button" hidden>or go straight to the letter</button>
+  </div>
+</main>
+
+<!-- 2 · the letter, and what else was in the envelope -->
+<section class="read" id="read" hidden>
+  <article class="letter" id="letter" aria-label="The letter">
+    <div class="l-top">
+      <svg viewBox="-24 -24 48 48" aria-hidden="true"><g fill="#fffdf5" stroke="#d9cfb2" stroke-width=".8"><path d="M0 0C-5-6-4.400-17 0-21 4.400-17 5-6 0 0Z"/><path d="M0 0C-5-6-4.400-17 0-20 4.400-17 5-6 0 0Z" transform="rotate(60)"/><path d="M0 0C-5-6-4.400-17 0-21 4.400-17 5-6 0 0Z" transform="rotate(120)"/><path d="M0 0C-5-6-4.400-17 0-20 4.400-17 5-6 0 0Z" transform="rotate(180)"/><path d="M0 0C-5-6-4.400-17 0-21 4.400-17 5-6 0 0Z" transform="rotate(240)"/><path d="M0 0C-5-6-4.400-17 0-20 4.400-17 5-6 0 0Z" transform="rotate(300)"/></g><circle r="3.400" fill="#d8d27c"/></svg>
+      <span class="l-date" id="lDate"></span>
+    </div>
+    <div class="l-body" id="lBody"></div>
+  </article>
+
+  <section class="more" id="more" aria-label="Also in the envelope">
+    <p class="more-h hand" id="ps"></p>
+    <a class="keep" href="polaroids/index.html">
+      <span class="k-art pols" aria-hidden="true"><i style="background-image:url(assets/photos/sunflower-19-s.jpg)"></i><i style="background-image:url(assets/photos/us-emaar-s.jpg)"></i></span>
+      <span class="k-txt"><b>Polaroids</b><small>2026, on a table. twelve of them.</small></span>
+      <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+    </a>
+    <a class="keep" href="tasveer/index.html">
+      <span class="k-art frame" aria-hidden="true"><i style="background-image:url(assets/photos/cafe-laugh-a-s.jpg)"></i></span>
+      <span class="k-txt"><b>Tasveer</b><small>you, painted stroke by stroke.</small></span>
+      <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+    </a>
+    <a class="keep" href="ret/index.html">
+      <span class="k-art sand" aria-hidden="true"><svg viewBox="0 0 60 74"><rect width="60" height="74" rx="3" fill="#0d1728"/><path d="M0 74V52q9-9 17-2t14-8 15 4 14-6v34Z" fill="#c9954f"/><path d="M0 74V60q10-6 19-1t16-5 25 2v18Z" fill="#e7bd7c"/><path d="M30 0v40" stroke="#f3cf8f" stroke-width="1.6" stroke-dasharray="1.500 2.500" stroke-linecap="round"/></svg></span>
+      <span class="k-txt"><b>Ret ki tasveer</b><small>365 days of sand, and what they made.</small></span>
+      <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+    </a>
+  </section>
+
+  <footer class="foot">
+    <p class="made">written for the first minute of 2027</p>
+    <p><button type="button" class="lnk" id="again">seal it and open it again</button></p>
+  </footer>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <radialGradient id="wg" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#b8375d"/><stop offset=".45" stop-color="#8a2145"/><stop offset="1" stop-color="#4d1127"/></radialGradient>
+  <symbol id="wax" viewBox="0 0 64 64">
+    <path d="M32 3.500c5-1.500 8 2.200 12.500 3 5 .9 7.800 4 8.800 8.600.9 4 5.400 6.300 5.900 10.900.5 4.400-2.300 7.200-2.200 11.400.1 4.600-1.200 8.400-5 10.700-3.600 2.200-4.700 6.900-9 8.700-4.200 1.800-7.600-.6-11.800-.2-4.600.4-8.500 1-12-2.100-3.200-2.800-8.100-3-10.500-7-2.300-3.800-.4-7.700-1.500-11.800C6 31.300 3.300 28 4.300 23.500c.9-4.200 5-5.900 6.800-9.600 2-4 3.700-7.600 8.200-8.700 4.200-1 8.300-.4 12.700-1.700Z" fill="url(#wg)"/>
+    <circle cx="32" cy="32" r="19.500" fill="none" stroke="#571229" stroke-width="1.600"/>
+    <circle cx="32" cy="32" r="20.600" fill="none" stroke="rgba(255,200,215,.22)" stroke-width=".8"/>
+    <text x="33.200" y="42.300" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="600" font-size="29" fill="rgba(45,6,20,.55)">F</text>
+    <text x="32" y="41.300" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-style="italic" font-weight="600" font-size="29" fill="#a12c52">F</text>
+    <ellipse cx="22" cy="17" rx="8" ry="3.600" transform="rotate(-32 22 17)" fill="rgba(255,255,255,.2)"/>
+  </symbol>
+</defs></svg>
+
+<script src="shared/kit.js?v=5"></script>
+<script src="letter.js?v=5"></script>
+<script src="fireworks.js?v=5"></script>
+<script src="music.js?v=5"></script>
+<script src="nye.js?v=5"></script>
+</body></html>

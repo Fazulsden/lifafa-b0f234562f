@@ -1,0 +1,63 @@
+/* Gajra — shared design system. Phone first (she opens this from WhatsApp). */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&family=Gulzar&display=swap");
+:root{
+  /* palette taken from her photos: the green door, the cream hoodie, the maroon nails, the red clip, gajra white, gold thread */
+  --door:#16382f;        /* deep emerald, main dark ground */
+  --door-2:#1f4a3d;
+  --door-3:#2b6351;
+  --night:#0c1626;       /* Emaar night sky */
+  --night-2:#16263f;
+  --cream:#f6efdf;       /* hoodie cream, main light ground */
+  --cream-2:#ece1c8;
+  --motia:#fffaf0;       /* jasmine white */
+  --bud:#e9f0c9;         /* jasmine bud green-white */
+  --leaf:#5f9a6a;
+  --gold:#e0a458;        /* thread / chai gold */
+  --gold-2:#f3cf8f;
+  --maroon:#7a1f3d;      /* nails, ajrak */
+  --rose:#c8375a;        /* gajra rose, the red clip */
+  --blush:#f4b8c4;
+  --ink:#22302b;         /* text on cream */
+  --ink-soft:#5b6a63;
+  --on-dark:#f6efdf;
+  --on-dark-soft:#bcd0c5;
+  --line:rgba(246,239,223,.16);
+  --shadow:0 14px 34px -14px rgba(0,0,0,.55);
+  --r:22px; --r-sm:14px;
+  --display:"Fraunces","Georgia",serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif;
+  --hand:"Caveat","Segoe Print",cursive;
+  --urdu:"Gulzar","Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--body);font-size:16px;line-height:1.55;color:var(--on-dark);background:var(--door);-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+body.light{color:var(--ink);background:var(--cream)}
+body.night{background:var(--night)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,9vw,46px)}
+h2{font-size:clamp(22px,6.4vw,30px)}
+p{margin:0 0 .8em}
+.hand{font-family:var(--hand);font-size:1.35em;line-height:1.2}
+.urdu{font-family:var(--urdu);direction:rtl;line-height:2}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+body.light .eyebrow{color:var(--maroon)}
+.wrap{width:min(100%,480px);margin-inline:auto;padding:max(18px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--cream);color:var(--ink);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.card.dark{background:var(--door-2);color:var(--on-dark);border:1px solid var(--line)}
+.btn{appearance:none;border:0;cursor:pointer;font:800 16px/1 var(--body);letter-spacing:.01em;padding:15px 22px;border-radius:999px;background:var(--gold);color:#2a1a05;box-shadow:0 6px 0 #a8742f,0 14px 22px -10px rgba(0,0,0,.5);transition:transform .12s ease,box-shadow .12s ease;min-height:48px;touch-action:manipulation}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a8742f,0 6px 12px -8px rgba(0,0,0,.5)}
+.btn.rose{background:var(--rose);color:#fff;box-shadow:0 6px 0 #8c2040,0 14px 22px -10px rgba(0,0,0,.5)}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor;box-shadow:none}
+.btn.small{padding:10px 16px;font-size:14px;min-height:40px}
+.btn:focus-visible,.gj-back:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.center{text-align:center;align-items:center;justify-content:center}
+.muted{opacity:.72}
+.gj-back{position:fixed;z-index:50;top:max(10px,env(safe-area-inset-top));left:10px;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 13px 0 10px;border-radius:999px;background:rgba(12,22,38,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fffaf0;font:700 13px/1 var(--body);text-decoration:none;border:1px solid rgba(255,250,240,.22)}
+.gj-back svg{width:16px;height:16px}
+.gj-toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translate(-50%,20px);background:rgba(12,22,38,.9);color:#fffaf0;padding:11px 18px;border-radius:999px;font:700 14px/1.2 var(--body);opacity:0;transition:.3s ease;z-index:60;max-width:88vw;text-align:center;pointer-events:none}
+.gj-toast.on{opacity:1;transform:translate(-50%,0)}
+canvas{display:block;max-width:100%}
+img{max-width:100%;display:block}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
